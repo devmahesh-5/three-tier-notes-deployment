@@ -1,5 +1,5 @@
-# Simple Notes App for TWS Community
-This is a simple notes app built with React and Django.
+
+This is a simple notes app that i practice devops principle with docker.
 
 ## Requirements
 1. Python 3.9
@@ -9,7 +9,7 @@ This is a simple notes app built with React and Django.
 ## Installation
 1. Clone the repository
 ```
-git clone https://github.com/LondheShubham153/django-notes-app.git
+git clone https://github.com/devmahesh-5/three-tier-notes-deployment.git
 ```
 
 2. Build the app
