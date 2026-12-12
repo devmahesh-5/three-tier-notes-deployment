@@ -1,0 +1,58 @@
+
+  services:
+    nginx:
+      build:
+        context: ./nginx
+      container_name: nginx
+      ports:
+        - "80:80"
+      restart: always
+      networks:
+        - notes-app
+      depends_on:
+        django:
+          condition: service_healthy
+
+    db:
+      image: mysql:8
+      container_name: mysql
+      environment:
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: notes
+      volumes:
+        - mysql_data:/var/lib/mysql
+      healthcheck:
+        test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
+        start_period: 30s
+      restart: always
+      networks:
+        - notes-app
+
+    django:
+      build:
+        context: .
+      container_name: django_cont
+      depends_on:
+        db:
+          condition: service_healthy
+      env_file:
+        - .env
+      networks:
+        - notes-app
+      restart: always
+      healthcheck:
+        test: ["CMD-SHELL", "curl -f http://localhost:8000/admin/ || exit 1"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
+        start_period: 30s
+      command: sh -c "python manage.py migrate --noinput && gunicorn notesapp.wsgi:application --bind 0.0.0.0:8000" 
+
+  networks:
+    notes-app:
+
+  volumes:
+    mysql_data:
