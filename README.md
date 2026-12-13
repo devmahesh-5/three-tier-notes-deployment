@@ -1,6 +1,6 @@
 
-This is a simple notes app that i practice devops principle with docker.
-
+This is a simple notes app that i practice devops principle with docker and github action ci.
+the original project is not mine i only did docker deployment and ci/cd in it.
 ## Requirements
 1. Python 3.9
 2. Node.js
