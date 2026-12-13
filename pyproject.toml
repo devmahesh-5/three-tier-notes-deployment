@@ -1,0 +1,11 @@
+[tool.ruff]
+exclude = [
+    "manage.py",
+    "*/migrations/*",
+]
+
+[tool.ruff.lint]
+ignore = [
+    "EXE001",
+    "RUF012",
+]
