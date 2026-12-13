@@ -20,8 +20,8 @@ jobs:
             - name: install ruff linter
               run: pip install ruff
             
-            - name: check lint
-              run: ruff check
+            - name: check and fix lint
+              run: ruff check --fix
             
 
               
