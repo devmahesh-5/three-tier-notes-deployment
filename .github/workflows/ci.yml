@@ -6,8 +6,20 @@ on:
       - main
 
 jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: clone repo
+              uses: actions/checkout@v4
+            
+            - name: ruff linter
+              uses: astral-sh/ruff-action@v4 
+            
+
+              
     build-and-push:
         runs-on: ubuntu-latest
+        needs: [lint]
         steps:
             - name: clone repo
               uses: actions/checkout@v4
