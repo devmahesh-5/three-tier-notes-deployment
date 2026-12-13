@@ -12,8 +12,16 @@ jobs:
             - name: clone repo
               uses: actions/checkout@v4
             
-            - name: ruff linter
-              uses: astral-sh/ruff-action@v4 
+            - name: setup python
+              uses: actions/setup-python@v5
+              with:
+                python-version: '3.11'
+
+            - name: install ruff linter
+              run: pip install ruff
+            
+            - name: check lint
+              run: ruff check
             
 
               
